@@ -9,6 +9,11 @@ import LearnPage from "./pages/LearnPage";
 import EmotionsPage from "./pages/EmotionsPage";
 import MusicPage from "./pages/MusicPage";
 import ParentsPage from "./pages/ParentsPage";
+import TalentPage from "./pages/TalentPage";
+import SingingPage from "./pages/SingingPage";
+import DancingPage from "./pages/DancingPage";
+import PaintingPage from "./pages/PaintingPage";
+import RecognitionPage from "./pages/RecognitionPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +31,11 @@ const App = () => (
           <Route path="/emotions" element={<EmotionsPage />} />
           <Route path="/music" element={<MusicPage />} />
           <Route path="/parents" element={<ParentsPage />} />
+          <Route path="/talent" element={<TalentPage />} />
+          <Route path="/talent/singing" element={<SingingPage />} />
+          <Route path="/talent/dancing" element={<DancingPage />} />
+          <Route path="/talent/painting" element={<PaintingPage />} />
+          <Route path="/recognition" element={<RecognitionPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

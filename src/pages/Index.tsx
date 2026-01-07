@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Gamepad2, BookOpen, Smile, Music, Users } from "lucide-react";
+import { Gamepad2, BookOpen, Smile, Music, Users, Star, Brain } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import NavigationCard from "@/components/home/NavigationCard";
 import heroImage from "@/assets/hero-children.png";
@@ -59,7 +59,7 @@ const Index = () => {
             What would you like to do? ✨
           </h2>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
             <NavigationCard
               to="/play"
               icon={Gamepad2}
@@ -97,13 +97,31 @@ const Index = () => {
               delay={400}
             />
             <NavigationCard
+              to="/talent"
+              icon={Star}
+              emoji="🌟"
+              title="Talent Zone"
+              description="Sing, dance & paint!"
+              gradientClass="card-gradient-success"
+              delay={500}
+            />
+            <NavigationCard
+              to="/recognition"
+              icon={Brain}
+              emoji="🧠"
+              title="Recognition"
+              description="Learn to recognize things!"
+              gradientClass="card-gradient-primary"
+              delay={600}
+            />
+            <NavigationCard
               to="/parents"
               icon={Users}
               emoji="👨‍👩‍👧"
               title="For Parents"
               description="Tips & resources"
               gradientClass="bg-muted"
-              delay={500}
+              delay={700}
             />
           </div>
         </div>
