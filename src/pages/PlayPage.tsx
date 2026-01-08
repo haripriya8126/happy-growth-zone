@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Gamepad2, Puzzle, Palette, Shapes } from "lucide-react";
+import { Gamepad2, Puzzle, Palette, Shapes, Volume2, Images } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import MemoryGame from "@/components/games/MemoryGame";
 import ColorMatchGame from "@/components/games/ColorMatchGame";
 import ShapeMatchGame from "@/components/games/ShapeMatchGame";
+import ImageMatchGame from "@/components/games/ImageMatchGame";
+import SoundMatchGame from "@/components/games/SoundMatchGame";
+import FlipCardGame from "@/components/games/FlipCardGame";
 
-type GameType = "memory" | "colors" | "shapes" | null;
+type GameType = "memory" | "colors" | "shapes" | "images" | "sounds" | "flipcard" | null;
 
 const games = [
   {
@@ -15,6 +18,30 @@ const games = [
     description: "Find matching pairs!",
     icon: Puzzle,
     gradient: "card-gradient-primary",
+  },
+  {
+    id: "images" as const,
+    title: "Image Match",
+    emoji: "🖼️",
+    description: "Match animals & fruits!",
+    icon: Images,
+    gradient: "card-gradient-success",
+  },
+  {
+    id: "sounds" as const,
+    title: "Sound Match",
+    emoji: "🔊",
+    description: "Listen and find!",
+    icon: Volume2,
+    gradient: "card-gradient-joy",
+  },
+  {
+    id: "flipcard" as const,
+    title: "Flip Cards",
+    emoji: "🎴",
+    description: "Easy 4-6 cards!",
+    icon: Puzzle,
+    gradient: "card-gradient-calm",
   },
   {
     id: "colors" as const,
@@ -30,7 +57,7 @@ const games = [
     emoji: "🔷",
     description: "Find the shapes!",
     icon: Shapes,
-    gradient: "card-gradient-calm",
+    gradient: "card-gradient-primary",
   },
 ];
 
@@ -45,6 +72,12 @@ const PlayPage = () => {
         return <ColorMatchGame />;
       case "shapes":
         return <ShapeMatchGame />;
+      case "images":
+        return <ImageMatchGame />;
+      case "sounds":
+        return <SoundMatchGame />;
+      case "flipcard":
+        return <FlipCardGame />;
       default:
         return null;
     }

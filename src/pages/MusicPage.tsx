@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Music, Play, Volume2, Square } from "lucide-react";
+import { Music, Play, Volume2, Square, Pause } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
 
 // Note frequencies
 const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00, B4 = 493.88;
@@ -12,29 +13,13 @@ const twinkleMelody = [
   { note: A4, duration: 0.4 }, { note: A4, duration: 0.4 }, { note: G4, duration: 0.8 },
   { note: F4, duration: 0.4 }, { note: F4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: E4, duration: 0.4 },
   { note: D4, duration: 0.4 }, { note: D4, duration: 0.4 }, { note: C4, duration: 0.8 },
-  { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: F4, duration: 0.4 }, { note: F4, duration: 0.4 },
-  { note: E4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: D4, duration: 0.8 },
-  { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: F4, duration: 0.4 }, { note: F4, duration: 0.4 },
-  { note: E4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: D4, duration: 0.8 },
-  { note: C4, duration: 0.4 }, { note: C4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 },
-  { note: A4, duration: 0.4 }, { note: A4, duration: 0.4 }, { note: G4, duration: 0.8 },
-  { note: F4, duration: 0.4 }, { note: F4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: E4, duration: 0.4 },
-  { note: D4, duration: 0.4 }, { note: D4, duration: 0.4 }, { note: C4, duration: 0.8 },
 ];
 
-// Old MacDonald melody (E-I-E-I-O pattern)
+// Old MacDonald melody
 const oldMacdonaldMelody = [
   { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: D4, duration: 0.4 },
   { note: E4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: D4, duration: 0.6 },
   { note: B4, duration: 0.4 }, { note: B4, duration: 0.4 }, { note: A4, duration: 0.4 }, { note: A4, duration: 0.4 },
-  { note: G4, duration: 0.8 },
-  { note: D4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 },
-  { note: D4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: E4, duration: 0.4 }, { note: D4, duration: 0.6 },
-  { note: B4, duration: 0.4 }, { note: B4, duration: 0.4 }, { note: A4, duration: 0.4 }, { note: A4, duration: 0.4 },
-  { note: G4, duration: 0.8 },
-  { note: D4, duration: 0.3 }, { note: D4, duration: 0.3 }, { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 },
-  { note: G4, duration: 0.8 },
-  { note: D4, duration: 0.3 }, { note: D4, duration: 0.3 }, { note: G4, duration: 0.4 }, { note: G4, duration: 0.4 },
   { note: G4, duration: 0.8 },
 ];
 
@@ -44,11 +29,6 @@ const wheelsMelody = [
   { note: C5, duration: 0.4 }, { note: C5, duration: 0.4 }, { note: G4, duration: 0.5 },
   { note: E5, duration: 0.3 }, { note: E5, duration: 0.3 }, { note: D5, duration: 0.3 }, { note: D5, duration: 0.3 },
   { note: C5, duration: 0.8 },
-  { note: G4, duration: 0.3 }, { note: G4, duration: 0.3 }, { note: G4, duration: 0.3 }, { note: G4, duration: 0.3 },
-  { note: C5, duration: 0.4 }, { note: C5, duration: 0.4 }, { note: G4, duration: 0.5 },
-  { note: D5, duration: 0.4 }, { note: E5, duration: 0.4 }, { note: D5, duration: 0.4 }, { note: C5, duration: 0.8 },
-  { note: C5, duration: 0.3 }, { note: C5, duration: 0.3 }, { note: C5, duration: 0.3 }, { note: C5, duration: 0.3 },
-  { note: C5, duration: 0.4 }, { note: D5, duration: 0.4 }, { note: E5, duration: 0.8 },
 ];
 
 // Row Row Row Your Boat melody
@@ -57,12 +37,6 @@ const rowBoatMelody = [
   { note: E4, duration: 0.5 },
   { note: E4, duration: 0.4 }, { note: D4, duration: 0.2 }, { note: E4, duration: 0.4 }, { note: F4, duration: 0.2 },
   { note: G4, duration: 0.8 },
-  { note: C5, duration: 0.25 }, { note: C5, duration: 0.25 }, { note: C5, duration: 0.25 },
-  { note: G4, duration: 0.25 }, { note: G4, duration: 0.25 }, { note: G4, duration: 0.25 },
-  { note: E4, duration: 0.25 }, { note: E4, duration: 0.25 }, { note: E4, duration: 0.25 },
-  { note: C4, duration: 0.25 }, { note: C4, duration: 0.25 }, { note: C4, duration: 0.25 },
-  { note: G4, duration: 0.4 }, { note: F4, duration: 0.2 }, { note: E4, duration: 0.4 }, { note: D4, duration: 0.2 },
-  { note: C4, duration: 0.8 },
 ];
 
 const melodies: Record<string, typeof twinkleMelody> = {
@@ -72,18 +46,46 @@ const melodies: Record<string, typeof twinkleMelody> = {
   "Row Your Boat": rowBoatMelody,
 };
 
+const fullLyrics: Record<string, string[]> = {
+  "Twinkle Twinkle": [
+    "Twinkle, twinkle, little star,",
+    "How I wonder what you are!",
+    "Up above the world so high,",
+    "Like a diamond in the sky.",
+  ],
+  "Old MacDonald": [
+    "Old MacDonald had a farm,",
+    "E-I-E-I-O!",
+    "And on his farm he had a cow,",
+    "E-I-E-I-O!",
+  ],
+  "Wheels on Bus": [
+    "The wheels on the bus go",
+    "round and round,",
+    "round and round,",
+    "all through the town!",
+  ],
+  "Row Your Boat": [
+    "Row, row, row your boat,",
+    "gently down the stream.",
+    "Merrily, merrily, merrily,",
+    "life is but a dream!",
+  ],
+};
+
 const nurseryRhymes = [
-  { title: "Twinkle Twinkle", emoji: "⭐", color: "bg-success/30", lyrics: "Twinkle, twinkle, little star..." },
-  { title: "Old MacDonald", emoji: "🐄", color: "bg-secondary/30", lyrics: "Old MacDonald had a farm, E-I-E-I-O!" },
-  { title: "Wheels on Bus", emoji: "🚌", color: "bg-accent/30", lyrics: "The wheels on the bus go round and round!" },
-  { title: "Row Your Boat", emoji: "🚣", color: "bg-calm/30", lyrics: "Row, row, row your boat..." },
+  { title: "Twinkle Twinkle", emoji: "⭐", color: "bg-success/30" },
+  { title: "Old MacDonald", emoji: "🐄", color: "bg-secondary/30" },
+  { title: "Wheels on Bus", emoji: "🚌", color: "bg-accent/30" },
+  { title: "Row Your Boat", emoji: "🚣", color: "bg-calm/30" },
 ];
 
-const natureSounds = [
-  { title: "Rain", emoji: "🌧️", color: "bg-calm/30" },
-  { title: "Ocean Waves", emoji: "🌊", color: "bg-calm/40" },
-  { title: "Birds", emoji: "🐦", color: "bg-secondary/30" },
-  { title: "Forest", emoji: "🌲", color: "bg-secondary/40" },
+// Separate calm sounds with individual controls
+const calmSounds = [
+  { id: "rain", title: "Rain", emoji: "🌧️", description: "Gentle rain drops" },
+  { id: "ocean", title: "Ocean", emoji: "🌊", description: "Calm ocean waves" },
+  { id: "birds", title: "Birds", emoji: "🐦", description: "Cheerful bird songs" },
+  { id: "wind", title: "Wind", emoji: "🌬️", description: "Soft wind sounds" },
 ];
 
 const animalSounds = [
@@ -100,7 +102,8 @@ const animalSounds = [
 const MusicPage = () => {
   const [currentPlaying, setCurrentPlaying] = useState<string | null>(null);
   const [currentNote, setCurrentNote] = useState<number>(-1);
-  const [currentLyrics, setCurrentLyrics] = useState<string>("");
+  const [currentLyricLine, setCurrentLyricLine] = useState<number>(0);
+  const [activeCalmSound, setActiveCalmSound] = useState<string | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const isPlayingRef = useRef(false);
   const noiseNodeRef = useRef<AudioBufferSourceNode | null>(null);
@@ -113,10 +116,13 @@ const MusicPage = () => {
     return audioContextRef.current;
   }, []);
 
-  const playMelody = useCallback(async (title: string, melody: typeof twinkleMelody, lyrics: string) => {
+  const playMelody = useCallback(async (title: string, melody: typeof twinkleMelody) => {
     const ctx = getAudioContext();
     isPlayingRef.current = true;
-    setCurrentLyrics(lyrics);
+    setCurrentLyricLine(0);
+    
+    const lyrics = fullLyrics[title] || [];
+    const notesPerLine = Math.ceil(melody.length / lyrics.length);
     
     for (let i = 0; i < melody.length; i++) {
       if (!isPlayingRef.current) break;
@@ -142,14 +148,21 @@ const MusicPage = () => {
       oscillator.stop(currentTime + duration);
       
       setCurrentNote(i);
+      
+      // Update lyric line
+      const newLine = Math.floor(i / notesPerLine);
+      if (newLine !== currentLyricLine && newLine < lyrics.length) {
+        setCurrentLyricLine(newLine);
+      }
+      
       await new Promise(resolve => setTimeout(resolve, duration * 1000));
     }
     
     setCurrentNote(-1);
     setCurrentPlaying(null);
-    setCurrentLyrics("");
+    setCurrentLyricLine(0);
     isPlayingRef.current = false;
-  }, [getAudioContext]);
+  }, [getAudioContext, currentLyricLine]);
 
   // Nature sound generators
   const createNoise = useCallback((type: string) => {
@@ -158,22 +171,22 @@ const MusicPage = () => {
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
 
-    if (type === "Rain") {
+    if (type === "rain") {
       for (let i = 0; i < bufferSize; i++) {
         data[i] = (Math.random() * 2 - 1) * 0.3;
-        if (Math.random() > 0.9997) data[i] *= 3; // occasional drops
+        if (Math.random() > 0.9997) data[i] *= 3;
       }
-    } else if (type === "Ocean Waves") {
+    } else if (type === "ocean") {
       for (let i = 0; i < bufferSize; i++) {
         const wave = Math.sin(i / (ctx.sampleRate * 3)) * 0.5 + 0.5;
         data[i] = (Math.random() * 2 - 1) * wave * 0.4;
       }
-    } else if (type === "Birds") {
+    } else if (type === "birds") {
       for (let i = 0; i < bufferSize; i++) {
         const chirp = Math.sin(i * 0.05) * Math.sin(i * 0.001);
         data[i] = chirp * 0.2 + (Math.random() * 0.05);
       }
-    } else if (type === "Forest") {
+    } else if (type === "wind") {
       for (let i = 0; i < bufferSize; i++) {
         const wind = Math.sin(i / 1000) * 0.1;
         const rustle = (Math.random() - 0.5) * 0.15;
@@ -184,10 +197,10 @@ const MusicPage = () => {
     return buffer;
   }, [getAudioContext]);
 
-  const playNatureSound = useCallback((title: string) => {
+  const playCalmSound = useCallback((id: string) => {
     const ctx = getAudioContext();
     
-    const buffer = createNoise(title);
+    const buffer = createNoise(id);
     const source = ctx.createBufferSource();
     const gainNode = ctx.createGain();
     const filter = ctx.createBiquadFilter();
@@ -196,7 +209,7 @@ const MusicPage = () => {
     source.loop = true;
     
     filter.type = 'lowpass';
-    filter.frequency.value = title === "Birds" ? 4000 : 1500;
+    filter.frequency.value = id === "birds" ? 4000 : 1500;
     
     source.connect(filter);
     filter.connect(gainNode);
@@ -209,7 +222,19 @@ const MusicPage = () => {
     
     noiseNodeRef.current = source;
     gainNodeRef.current = gainNode;
+    setActiveCalmSound(id);
   }, [getAudioContext, createNoise]);
+
+  const stopCalmSound = useCallback(() => {
+    if (noiseNodeRef.current) {
+      noiseNodeRef.current.stop();
+      noiseNodeRef.current = null;
+    }
+    if (gainNodeRef.current) {
+      gainNodeRef.current = null;
+    }
+    setActiveCalmSound(null);
+  }, []);
 
   const playAnimalSound = useCallback((animal: typeof animalSounds[0]) => {
     const ctx = getAudioContext();
@@ -221,7 +246,6 @@ const MusicPage = () => {
     oscillator.connect(gainNode);
     gainNode.connect(ctx.destination);
     
-    // Different sound characteristics per animal
     if (animal.name === "Cat") {
       oscillator.type = 'sine';
       oscillator.frequency.setValueAtTime(700, currentTime);
@@ -232,7 +256,6 @@ const MusicPage = () => {
       oscillator.type = 'sawtooth';
       oscillator.frequency.setValueAtTime(200, currentTime);
       oscillator.frequency.setValueAtTime(350, currentTime + 0.1);
-      oscillator.frequency.setValueAtTime(200, currentTime + 0.2);
       gainNode.gain.setValueAtTime(0.2, currentTime);
       gainNode.gain.linearRampToValueAtTime(0, currentTime + 0.4);
     } else if (animal.name === "Cow") {
@@ -270,7 +293,6 @@ const MusicPage = () => {
       oscillator.type = 'sawtooth';
       oscillator.frequency.setValueAtTime(300, currentTime);
       oscillator.frequency.setValueAtTime(400, currentTime + 0.1);
-      oscillator.frequency.setValueAtTime(250, currentTime + 0.2);
       gainNode.gain.setValueAtTime(0.2, currentTime);
       gainNode.gain.linearRampToValueAtTime(0, currentTime + 0.4);
     }
@@ -278,7 +300,6 @@ const MusicPage = () => {
     oscillator.start(currentTime);
     oscillator.stop(currentTime + 1.5);
     
-    // Also speak the sound
     if ('speechSynthesis' in window) {
       const utterance = new SpeechSynthesisUtterance(`The ${animal.name} says ${animal.sound}`);
       utterance.rate = 0.9;
@@ -291,17 +312,10 @@ const MusicPage = () => {
     isPlayingRef.current = false;
     setCurrentPlaying(null);
     setCurrentNote(-1);
-    setCurrentLyrics("");
+    setCurrentLyricLine(0);
     speechSynthesis.cancel();
-    
-    if (noiseNodeRef.current) {
-      noiseNodeRef.current.stop();
-      noiseNodeRef.current = null;
-    }
-    if (gainNodeRef.current) {
-      gainNodeRef.current = null;
-    }
-  }, []);
+    stopCalmSound();
+  }, [stopCalmSound]);
 
   const handleRhymeClick = async (rhyme: typeof nurseryRhymes[0]) => {
     if (currentPlaying === rhyme.title) {
@@ -311,27 +325,20 @@ const MusicPage = () => {
       setCurrentPlaying(rhyme.title);
       const melody = melodies[rhyme.title];
       if (melody) {
-        await playMelody(rhyme.title, melody, rhyme.lyrics);
+        await playMelody(rhyme.title, melody);
       }
     }
   };
 
-  const handleNatureSoundClick = (title: string) => {
-    if (currentPlaying === title) {
-      stopAllSounds();
+  const handleCalmSoundClick = (id: string) => {
+    if (activeCalmSound === id) {
+      stopCalmSound();
     } else {
-      stopAllSounds();
-      setCurrentPlaying(title);
-      playNatureSound(title);
+      stopCalmSound();
+      playCalmSound(id);
     }
   };
 
-  const handleAnimalClick = (animal: typeof animalSounds[0]) => {
-    stopAllSounds();
-    playAnimalSound(animal);
-  };
-
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       stopAllSounds();
@@ -350,10 +357,10 @@ const MusicPage = () => {
             Music & Sounds 🎵
           </h1>
 
-          {/* Nursery Rhymes */}
+          {/* Nursery Rhymes with Lyrics */}
           <section className="mb-12">
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-              <span>🎶</span> Nursery Rhymes
+              <span>🎶</span> Nursery Rhymes with Lyrics
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {nurseryRhymes.map((rhyme) => (
@@ -367,7 +374,7 @@ const MusicPage = () => {
                 >
                   <span className="text-5xl">{rhyme.emoji}</span>
                   <span className="font-bold text-lg">{rhyme.title}</span>
-                  <span className="text-xs bg-primary/20 px-2 py-1 rounded-full">🎵 Play Music</span>
+                  <span className="text-xs bg-primary/20 px-2 py-1 rounded-full">🎵 With Lyrics</span>
                   {currentPlaying === rhyme.title ? (
                     <Square className="w-6 h-6" />
                   ) : (
@@ -377,12 +384,14 @@ const MusicPage = () => {
               ))}
             </div>
             
-            {/* Musical Note Visualization */}
-            {currentPlaying && melodies[currentPlaying] && (
+            {/* Lyrics Display */}
+            {currentPlaying && fullLyrics[currentPlaying] && (
               <div className="mt-6 p-6 bg-success/20 rounded-3xl">
                 <p className="text-center font-bold text-lg mb-4">🎵 Now Playing: {currentPlaying} 🎵</p>
-                <div className="flex justify-center gap-1 flex-wrap mb-4">
-                  {melodies[currentPlaying].slice(0, 20).map((_, i) => (
+                
+                {/* Note visualization */}
+                <div className="flex justify-center gap-1 flex-wrap mb-6">
+                  {melodies[currentPlaying].slice(0, 14).map((_, i) => (
                     <div
                       key={i}
                       className={`w-4 md:w-6 rounded-lg transition-all duration-150 ${
@@ -396,62 +405,68 @@ const MusicPage = () => {
                     />
                   ))}
                 </div>
-                <p className="text-center text-lg text-muted-foreground">
-                  {currentLyrics}
-                </p>
+                
+                {/* Lyrics with highlighting */}
+                <div className="text-center space-y-2">
+                  {fullLyrics[currentPlaying].map((line, i) => (
+                    <p
+                      key={i}
+                      className={`text-xl transition-all duration-300 ${
+                        i === currentLyricLine 
+                          ? "text-primary font-bold scale-110" 
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {line}
+                    </p>
+                  ))}
+                </div>
               </div>
             )}
           </section>
 
-          {/* Nature Sounds */}
+          {/* Calm Sounds - Separate Buttons */}
           <section className="mb-12">
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
               <span>🌿</span> Calm Sounds
             </h2>
+            <p className="text-muted-foreground mb-4 text-center">
+              Tap a sound to play. Tap again to stop. Each sound plays separately.
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {natureSounds.map((sound) => (
+              {calmSounds.map((sound) => (
                 <button
-                  key={sound.title}
-                  onClick={() => handleNatureSoundClick(sound.title)}
+                  key={sound.id}
+                  onClick={() => handleCalmSoundClick(sound.id)}
                   className={`
-                    game-card ${sound.color}
-                    ${currentPlaying === sound.title ? "ring-4 ring-calm animate-pulse-soft" : ""}
+                    flex flex-col items-center gap-3 p-6 rounded-3xl transition-all duration-300
+                    ${activeCalmSound === sound.id 
+                      ? "bg-calm/40 ring-4 ring-calm shadow-lg scale-105" 
+                      : "bg-calm/20 hover:bg-calm/30 hover:scale-105"
+                    }
                   `}
                 >
-                  <span className="text-5xl animate-float">{sound.emoji}</span>
-                  <span className="font-bold text-lg">{sound.title}</span>
-                  {currentPlaying === sound.title ? (
-                    <Square className="w-6 h-6" />
+                  <span className="text-6xl">{sound.emoji}</span>
+                  <span className="font-bold text-xl">{sound.title}</span>
+                  <span className="text-sm text-muted-foreground">{sound.description}</span>
+                  {activeCalmSound === sound.id ? (
+                    <div className="flex items-center gap-2 text-calm">
+                      <Pause className="w-5 h-5" />
+                      <span className="font-bold">Playing...</span>
+                    </div>
                   ) : (
-                    <Volume2 className="w-6 h-6" />
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Play className="w-5 h-5" />
+                      <span>Tap to play</span>
+                    </div>
                   )}
                 </button>
               ))}
             </div>
-            
-            {/* Nature sound playing indicator */}
-            {currentPlaying && natureSounds.some(s => s.title === currentPlaying) && (
-              <div className="mt-6 p-6 bg-calm/20 rounded-3xl text-center">
-                <p className="font-bold text-lg mb-2">🎧 Playing: {currentPlaying}</p>
-                <div className="flex justify-center gap-2">
-                  {[...Array(5)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="w-3 bg-calm rounded-full animate-pulse"
-                      style={{ 
-                        height: `${20 + Math.random() * 30}px`,
-                        animationDelay: `${i * 0.2}s`
-                      }}
-                    />
-                  ))}
-                </div>
-                <p className="text-muted-foreground mt-2">Relax and listen... 😌</p>
-              </div>
-            )}
           </section>
 
           {/* Animal Sounds */}
-          <section>
+          <section className="mb-12">
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
               <span>🐾</span> Animal Sounds
             </h2>
@@ -459,22 +474,22 @@ const MusicPage = () => {
               {animalSounds.map((animal) => (
                 <button
                   key={animal.name}
-                  onClick={() => handleAnimalClick(animal)}
-                  className="game-card hover:animate-wiggle active:scale-95 transition-transform"
+                  onClick={() => playAnimalSound(animal)}
+                  className="game-card bg-secondary/20"
                 >
                   <span className="text-5xl">{animal.emoji}</span>
                   <span className="font-bold">{animal.name}</span>
-                  <span className="text-muted-foreground text-sm">{animal.sound}</span>
+                  <span className="text-sm text-muted-foreground">{animal.sound}</span>
                 </button>
               ))}
             </div>
           </section>
 
           {/* Tip */}
-          <div className="mt-10 text-center">
-            <p className="inline-flex items-center gap-2 bg-calm/30 text-calm-foreground px-6 py-3 rounded-full text-lg">
-              <span>🎧</span>
-              <span>Tap any card to hear the sounds!</span>
+          <div className="text-center">
+            <p className="inline-flex items-center gap-2 bg-success/20 text-success-foreground px-6 py-3 rounded-full text-lg">
+              <Volume2 className="w-5 h-5" />
+              <span>Tap any card to hear the sound!</span>
             </p>
           </div>
         </div>

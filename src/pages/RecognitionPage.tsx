@@ -1,74 +1,26 @@
-import { useState } from "react";
-import { Volume2, ChevronRight, ChevronLeft, Star, CheckCircle, HelpCircle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Volume2, ChevronRight, ChevronLeft, Star, CheckCircle, HelpCircle, RotateCcw, Home, ImageIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import AnimatedGallery from "@/components/gallery/AnimatedGallery";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { quizItems, MAX_QUIZ_QUESTIONS, getRandomQuizQuestion, QuizItem } from "@/data/quizData";
 
-interface RecognitionItem {
-  id: number;
-  name: string;
-  emoji: string;
-  category: string;
-}
-
-const recognitionItems: Record<string, RecognitionItem[]> = {
-  currency: [
-    { id: 1, name: "Coin", emoji: "🪙", category: "currency" },
-    { id: 2, name: "Money", emoji: "💵", category: "currency" },
-    { id: 3, name: "Wallet", emoji: "👛", category: "currency" },
-    { id: 4, name: "Bank", emoji: "🏦", category: "currency" },
-    { id: 5, name: "Credit Card", emoji: "💳", category: "currency" },
-  ],
-  animals: [
-    { id: 1, name: "Dog", emoji: "🐶", category: "animals" },
-    { id: 2, name: "Cat", emoji: "🐱", category: "animals" },
-    { id: 3, name: "Bird", emoji: "🐦", category: "animals" },
-    { id: 4, name: "Fish", emoji: "🐟", category: "animals" },
-    { id: 5, name: "Elephant", emoji: "🐘", category: "animals" },
-    { id: 6, name: "Lion", emoji: "🦁", category: "animals" },
-    { id: 7, name: "Rabbit", emoji: "🐰", category: "animals" },
-    { id: 8, name: "Butterfly", emoji: "🦋", category: "animals" },
-  ],
-  objects: [
-    { id: 1, name: "Chair", emoji: "🪑", category: "objects" },
-    { id: 2, name: "Table", emoji: "🪵", category: "objects" },
-    { id: 3, name: "Book", emoji: "📚", category: "objects" },
-    { id: 4, name: "Pencil", emoji: "✏️", category: "objects" },
-    { id: 5, name: "Ball", emoji: "⚽", category: "objects" },
-    { id: 6, name: "Clock", emoji: "🕐", category: "objects" },
-    { id: 7, name: "Phone", emoji: "📱", category: "objects" },
-    { id: 8, name: "Lamp", emoji: "💡", category: "objects" },
-  ],
-  habits: [
-    { id: 1, name: "Brush Teeth", emoji: "🪥", category: "habits" },
-    { id: 2, name: "Wash Hands", emoji: "🧼", category: "habits" },
-    { id: 3, name: "Share", emoji: "🤝", category: "habits" },
-    { id: 4, name: "Sleep", emoji: "😴", category: "habits" },
-    { id: 5, name: "Exercise", emoji: "🏃", category: "habits" },
-    { id: 6, name: "Eat Healthy", emoji: "🥗", category: "habits" },
-    { id: 7, name: "Say Please", emoji: "🙏", category: "habits" },
-    { id: 8, name: "Be Kind", emoji: "💝", category: "habits" },
-  ],
-};
-
-interface QuizQuestion {
-  question: string;
-  correctAnswer: RecognitionItem;
-  options: RecognitionItem[];
-}
-
-const PaintingPage = () => {
-  const [activeTab, setActiveTab] = useState("learn");
+const RecognitionPage = () => {
+  const [activeTab, setActiveTab] = useState("gallery");
   const [selectedCategory, setSelectedCategory] = useState("animals");
   const [currentItemIndex, setCurrentItemIndex] = useState(0);
-  const [quizQuestion, setQuizQuestion] = useState<QuizQuestion | null>(null);
+  const [quizQuestion, setQuizQuestion] = useState<ReturnType<typeof getRandomQuizQuestion>>(null);
   const [quizAnswer, setQuizAnswer] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [questionsAnswered, setQuestionsAnswered] = useState(0);
+  const [usedQuestionIds, setUsedQuestionIds] = useState<string[]>([]);
+  const [quizComplete, setQuizComplete] = useState(false);
 
-  const currentItems = recognitionItems[selectedCategory];
-  const currentItem = currentItems[currentItemIndex];
+  const categoryItems = quizItems.filter(item => item.category === selectedCategory);
+  const currentItem = categoryItems[currentItemIndex];
 
   const speak = (text: string) => {
     if ('speechSynthesis' in window) {
@@ -81,48 +33,58 @@ const PaintingPage = () => {
   };
 
   const nextItem = () => {
-    setCurrentItemIndex((prev) => (prev + 1) % currentItems.length);
+    setCurrentItemIndex((prev) => (prev + 1) % categoryItems.length);
   };
 
   const prevItem = () => {
-    setCurrentItemIndex((prev) => (prev - 1 + currentItems.length) % currentItems.length);
+    setCurrentItemIndex((prev) => (prev - 1 + categoryItems.length) % categoryItems.length);
   };
 
-  const generateQuiz = () => {
-    const allItems = Object.values(recognitionItems).flat();
-    const correctAnswer = allItems[Math.floor(Math.random() * allItems.length)];
-    
-    // Get 3 random wrong answers
-    const wrongAnswers: RecognitionItem[] = [];
-    while (wrongAnswers.length < 3) {
-      const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-      if (randomItem.id !== correctAnswer.id && !wrongAnswers.find(w => w.id === randomItem.id)) {
-        wrongAnswers.push(randomItem);
-      }
+  const startQuiz = () => {
+    setScore(0);
+    setQuestionsAnswered(0);
+    setUsedQuestionIds([]);
+    setQuizComplete(false);
+    generateNextQuestion([]);
+  };
+
+  const generateNextQuestion = (excludeIds: string[]) => {
+    if (excludeIds.length >= MAX_QUIZ_QUESTIONS) {
+      setQuizComplete(true);
+      return;
     }
-
-    // Shuffle options
-    const options = [...wrongAnswers, correctAnswer].sort(() => Math.random() - 0.5);
     
-    setQuizQuestion({
-      question: `Where is the ${correctAnswer.name}?`,
-      correctAnswer,
-      options,
-    });
+    const question = getRandomQuizQuestion(excludeIds);
+    setQuizQuestion(question);
     setQuizAnswer(null);
+    
+    if (question) {
+      setTimeout(() => speak(question.question), 500);
+    }
   };
 
-  const handleQuizAnswer = (item: RecognitionItem) => {
-    if (quizAnswer !== null) return;
+  const handleQuizAnswer = (item: QuizItem) => {
+    if (quizAnswer !== null || !quizQuestion) return;
     
-    setQuizAnswer(item.name);
+    setQuizAnswer(item.id);
     setQuestionsAnswered((prev) => prev + 1);
+    
+    const newUsedIds = [...usedQuestionIds, quizQuestion.correctAnswer.id];
+    setUsedQuestionIds(newUsedIds);
 
-    if (item.id === quizQuestion?.correctAnswer.id) {
+    if (item.id === quizQuestion.correctAnswer.id) {
       setScore((prev) => prev + 1);
       speak("Great job! That's correct!");
     } else {
-      speak(`Good try! The correct answer is ${quizQuestion?.correctAnswer.name}`);
+      speak(`Good try! The answer is ${quizQuestion.correctAnswer.name}. Let's try another one!`);
+    }
+  };
+
+  const nextQuestion = () => {
+    if (questionsAnswered >= MAX_QUIZ_QUESTIONS) {
+      setQuizComplete(true);
+    } else {
+      generateNextQuestion(usedQuestionIds);
     }
   };
 
@@ -135,7 +97,7 @@ const PaintingPage = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
+      <div className="container mx-auto px-4 py-8 max-w-5xl pb-24">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
@@ -150,14 +112,22 @@ const PaintingPage = () => {
 
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 h-16 mb-8">
-            <TabsTrigger value="learn" className="text-xl py-4">
+          <TabsList className="grid w-full grid-cols-3 h-16 mb-8">
+            <TabsTrigger value="gallery" className="text-lg py-4">
+              📸 Gallery
+            </TabsTrigger>
+            <TabsTrigger value="learn" className="text-lg py-4">
               📚 Learn
             </TabsTrigger>
-            <TabsTrigger value="quiz" className="text-xl py-4">
+            <TabsTrigger value="quiz" className="text-lg py-4">
               ❓ Quiz
             </TabsTrigger>
           </TabsList>
+
+          {/* Gallery Tab */}
+          <TabsContent value="gallery">
+            <AnimatedGallery />
+          </TabsContent>
 
           {/* Learn Tab */}
           <TabsContent value="learn">
@@ -187,19 +157,19 @@ const PaintingPage = () => {
                   {/* Image/Emoji */}
                   <div 
                     className="text-[150px] leading-none mb-6 cursor-pointer hover:scale-110 transition-transform"
-                    onClick={() => speak(currentItem.name)}
+                    onClick={() => speak(currentItem?.name || "")}
                   >
-                    {currentItem.emoji}
+                    {currentItem?.emoji}
                   </div>
 
                   {/* Name */}
                   <h2 className="text-4xl font-extrabold text-primary mb-6">
-                    {currentItem.name}
+                    {currentItem?.name}
                   </h2>
 
                   {/* Listen Button */}
                   <Button
-                    onClick={() => speak(currentItem.name)}
+                    onClick={() => speak(currentItem?.name || "")}
                     size="lg"
                     className="btn-primary-large mb-8"
                   >
@@ -218,7 +188,7 @@ const PaintingPage = () => {
                       <ChevronLeft className="w-8 h-8" />
                     </Button>
                     <span className="text-xl text-muted-foreground px-4">
-                      {currentItemIndex + 1} / {currentItems.length}
+                      {currentItemIndex + 1} / {categoryItems.length}
                     </span>
                     <Button
                       onClick={nextItem}
@@ -242,7 +212,7 @@ const PaintingPage = () => {
             <div className="mt-12">
               <h3 className="text-2xl font-bold text-center mb-6">All {categories.find(c => c.key === selectedCategory)?.name}</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                {currentItems.map((item, index) => (
+                {categoryItems.map((item, index) => (
                   <Card
                     key={item.id}
                     className={`cursor-pointer hover:scale-105 transition-all ${
@@ -272,18 +242,45 @@ const PaintingPage = () => {
                 <span className="text-2xl font-bold">
                   Score: {score} / {questionsAnswered}
                 </span>
+                <span className="text-lg text-muted-foreground">
+                  (Max: {MAX_QUIZ_QUESTIONS} questions)
+                </span>
               </div>
             </div>
 
-            {!quizQuestion ? (
+            {quizComplete ? (
+              <Card className="max-w-2xl mx-auto">
+                <CardContent className="p-8 text-center">
+                  <div className="text-8xl mb-6">🎉</div>
+                  <h2 className="text-3xl font-bold mb-4">Quiz Complete!</h2>
+                  <p className="text-2xl text-muted-foreground mb-4">
+                    You got {score} out of {questionsAnswered} correct!
+                  </p>
+                  <div className="flex justify-center gap-4 mb-6">
+                    {Array.from({ length: Math.min(score, 5) }).map((_, i) => (
+                      <Star key={i} className="w-12 h-12 text-joy fill-joy animate-bounce" style={{ animationDelay: `${i * 100}ms` }} />
+                    ))}
+                  </div>
+                  <Button onClick={startQuiz} size="lg" className="btn-primary-large">
+                    <RotateCcw className="w-6 h-6 mr-2" />
+                    Play Again!
+                  </Button>
+                </CardContent>
+              </Card>
+            ) : !quizQuestion ? (
               <Card className="max-w-2xl mx-auto">
                 <CardContent className="p-8 text-center">
                   <div className="text-8xl mb-6">🎯</div>
                   <h2 className="text-3xl font-bold mb-4">Ready to Play?</h2>
-                  <p className="text-xl text-muted-foreground mb-8">
+                  <p className="text-xl text-muted-foreground mb-4">
                     Find the correct picture when asked!
                   </p>
-                  <Button onClick={generateQuiz} size="lg" className="btn-primary-large">
+                  <p className="text-lg text-muted-foreground mb-8">
+                    • {MAX_QUIZ_QUESTIONS} random questions each time<br />
+                    • Very easy - just find the picture!<br />
+                    • No wrong answers - just keep trying! 💪
+                  </p>
+                  <Button onClick={startQuiz} size="lg" className="btn-primary-large">
                     <HelpCircle className="w-8 h-8 mr-2" />
                     Start Quiz!
                   </Button>
@@ -292,6 +289,13 @@ const PaintingPage = () => {
             ) : (
               <Card className="max-w-3xl mx-auto">
                 <CardContent className="p-8">
+                  {/* Question Counter */}
+                  <div className="text-center mb-4">
+                    <span className="bg-muted px-4 py-2 rounded-full text-lg">
+                      Question {questionsAnswered + 1} of {MAX_QUIZ_QUESTIONS}
+                    </span>
+                  </div>
+
                   {/* Question */}
                   <div className="text-center mb-8">
                     <h2 className="text-3xl font-bold text-primary mb-4">
@@ -312,7 +316,7 @@ const PaintingPage = () => {
                   <div className="grid grid-cols-2 gap-6 mb-8">
                     {quizQuestion.options.map((option) => {
                       const isCorrect = option.id === quizQuestion.correctAnswer.id;
-                      const isSelected = quizAnswer === option.name;
+                      const isSelected = quizAnswer === option.id;
                       const showResult = quizAnswer !== null;
 
                       return (
@@ -323,7 +327,7 @@ const PaintingPage = () => {
                               ? isCorrect
                                 ? 'ring-4 ring-success bg-success/20'
                                 : isSelected
-                                ? 'ring-4 ring-destructive bg-destructive/10'
+                                ? 'ring-4 ring-calm bg-calm/10'
                                 : ''
                               : 'hover:ring-4 hover:ring-primary'
                           }`}
@@ -343,7 +347,7 @@ const PaintingPage = () => {
                   {/* Feedback */}
                   {quizAnswer && (
                     <div className="text-center">
-                      {quizAnswer === quizQuestion.correctAnswer.name ? (
+                      {quizAnswer === quizQuestion.correctAnswer.id ? (
                         <div className="mb-6">
                           <div className="text-6xl mb-4">🎉</div>
                           <h3 className="text-2xl font-bold text-success">Correct! Great job!</h3>
@@ -356,8 +360,8 @@ const PaintingPage = () => {
                           </h3>
                         </div>
                       )}
-                      <Button onClick={generateQuiz} size="lg" className="btn-primary-large">
-                        Next Question
+                      <Button onClick={nextQuestion} size="lg" className="btn-primary-large">
+                        {questionsAnswered >= MAX_QUIZ_QUESTIONS ? "See Results" : "Next Question"}
                         <ChevronRight className="w-6 h-6 ml-2" />
                       </Button>
                     </div>
@@ -367,9 +371,24 @@ const PaintingPage = () => {
             )}
           </TabsContent>
         </Tabs>
+
+        {/* Fixed Navigation */}
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex gap-3 bg-card/95 backdrop-blur-sm rounded-full px-6 py-3 shadow-lg border border-border">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="rounded-full px-6 py-3 text-lg font-bold"
+          >
+            <Link to="/">
+              <Home className="w-5 h-5 mr-2" />
+              Home
+            </Link>
+          </Button>
+        </div>
       </div>
     </Layout>
   );
 };
 
-export default PaintingPage;
+export default RecognitionPage;

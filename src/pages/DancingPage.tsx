@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Play, Pause, RotateCcw, ChevronRight, ChevronLeft, Volume2, VolumeX } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import SubpageNavigation from "@/components/shared/SubpageNavigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -154,7 +155,8 @@ const DancingPage = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className="container mx-auto px-4 py-8 max-w-4xl pb-24">
+        <SubpageNavigation backTo="/talent" backLabel="Talent Zone" />
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
