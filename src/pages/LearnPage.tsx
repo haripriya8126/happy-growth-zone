@@ -1,11 +1,23 @@
 import { useState } from "react";
-import { BookOpen, Type, Hash, Palette, Sparkles, Volume2, Calculator } from "lucide-react";
+import { BookOpen, Type, Hash, Palette, Sparkles } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import AlphabetCard from "@/components/learning/AlphabetCard";
 import NumberCard from "@/components/learning/NumberCard";
-import PhonicsSection from "@/components/learning/PhonicsSection";
-import AbacusSection from "@/components/learning/AbacusSection";
-import { fullAlphabet } from "@/data/alphabetData";
+
+const alphabets = [
+  { letter: "A", word: "Apple", emoji: "🍎" },
+  { letter: "B", word: "Ball", emoji: "⚽" },
+  { letter: "C", word: "Cat", emoji: "🐱" },
+  { letter: "D", word: "Dog", emoji: "🐕" },
+  { letter: "E", word: "Elephant", emoji: "🐘" },
+  { letter: "F", word: "Fish", emoji: "🐟" },
+  { letter: "G", word: "Grapes", emoji: "🍇" },
+  { letter: "H", word: "House", emoji: "🏠" },
+  { letter: "I", word: "Ice cream", emoji: "🍦" },
+  { letter: "J", word: "Juice", emoji: "🧃" },
+  { letter: "K", word: "Kite", emoji: "🪁" },
+  { letter: "L", word: "Lion", emoji: "🦁" },
+];
 
 const numbers = [
   { number: 1, emoji: "⭐" },
@@ -36,24 +48,21 @@ const dailySkills = [
   { title: "Eating Meals", emoji: "🍽️", steps: ["Sit at table", "Use spoon/fork", "Chew slowly", "Say thank you"] },
 ];
 
-type TabType = "phonics" | "letters" | "numbers" | "abacus" | "colors" | "skills";
+type TabType = "letters" | "numbers" | "colors" | "skills";
 
 const LearnPage = () => {
-  const [activeTab, setActiveTab] = useState<TabType>("phonics");
+  const [activeTab, setActiveTab] = useState<TabType>("letters");
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
 
   const tabs = [
-    { id: "phonics" as const, label: "Phonics", icon: Volume2, emoji: "🔤" },
-    { id: "letters" as const, label: "A-Z", icon: Type, emoji: "📝" },
+    { id: "letters" as const, label: "Letters", icon: Type, emoji: "🔤" },
     { id: "numbers" as const, label: "Numbers", icon: Hash, emoji: "🔢" },
-    { id: "abacus" as const, label: "Abacus", icon: Calculator, emoji: "🧮" },
     { id: "colors" as const, label: "Colors", icon: Palette, emoji: "🎨" },
     { id: "skills" as const, label: "Daily Skills", icon: Sparkles, emoji: "✨" },
   ];
 
   const speak = (text: string) => {
     if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = 0.8;
       utterance.pitch = 1.1;
@@ -82,7 +91,7 @@ const LearnPage = () => {
                     setSelectedItem(null);
                   }}
                   className={`
-                    flex items-center gap-2 px-5 py-3 rounded-2xl text-lg font-bold
+                    flex items-center gap-2 px-6 py-4 rounded-2xl text-lg font-bold
                     transition-all duration-300
                     ${activeTab === tab.id
                       ? "bg-primary text-primary-foreground shadow-lg scale-105"
@@ -99,18 +108,12 @@ const LearnPage = () => {
 
           {/* Content */}
           <div className="animate-slide-up">
-            {activeTab === "phonics" && <PhonicsSection />}
-            
-            {activeTab === "abacus" && <AbacusSection />}
-
             {activeTab === "letters" && (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                {fullAlphabet.map((item) => (
+                {alphabets.map((item) => (
                   <AlphabetCard
                     key={item.letter}
-                    letter={item.letter}
-                    word={item.word}
-                    emoji={item.emoji}
+                    {...item}
                     onClick={() => speak(`${item.letter} for ${item.word}`)}
                   />
                 ))}
