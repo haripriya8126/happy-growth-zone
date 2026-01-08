@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Mic, MicOff, Volume2, RotateCcw, ChevronRight, ChevronLeft, Star } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import SubpageNavigation from "@/components/shared/SubpageNavigation";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
-
 interface WordItem {
   word: string;
   emoji: string;
@@ -149,7 +149,8 @@ const SingingPage = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className="container mx-auto px-4 py-8 max-w-4xl pb-24">
+        <SubpageNavigation backTo="/talent" backLabel="Talent Zone" />
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">

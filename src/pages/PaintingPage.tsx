@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Paintbrush, Eraser, Trash2, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import SubpageNavigation from "@/components/shared/SubpageNavigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -172,7 +173,8 @@ const PaintingPage = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 pb-24">
+        <SubpageNavigation backTo="/talent" backLabel="Talent Zone" />
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
