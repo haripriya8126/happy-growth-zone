@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { BookOpen, Type, Hash, Palette, Sparkles } from "lucide-react";
+import { BookOpen, Type, Hash, Palette, Sparkles, Volume2, Calculator } from "lucide-react";
+import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import AlphabetCard from "@/components/learning/AlphabetCard";
 import NumberCard from "@/components/learning/NumberCard";
@@ -17,6 +18,20 @@ const alphabets = [
   { letter: "J", word: "Juice", emoji: "🧃" },
   { letter: "K", word: "Kite", emoji: "🪁" },
   { letter: "L", word: "Lion", emoji: "🦁" },
+  { letter: "M", word: "Moon", emoji: "🌙" },
+  { letter: "N", word: "Nest", emoji: "🪹" },
+  { letter: "O", word: "Orange", emoji: "🍊" },
+  { letter: "P", word: "Penguin", emoji: "🐧" },
+  { letter: "Q", word: "Queen", emoji: "👸" },
+  { letter: "R", word: "Rabbit", emoji: "🐰" },
+  { letter: "S", word: "Sun", emoji: "☀️" },
+  { letter: "T", word: "Tiger", emoji: "🐯" },
+  { letter: "U", word: "Umbrella", emoji: "☂️" },
+  { letter: "V", word: "Violin", emoji: "🎻" },
+  { letter: "W", word: "Whale", emoji: "🐳" },
+  { letter: "X", word: "Xylophone", emoji: "🎵" },
+  { letter: "Y", word: "Yellow", emoji: "💛" },
+  { letter: "Z", word: "Zebra", emoji: "🦓" },
 ];
 
 const numbers = [
@@ -48,7 +63,7 @@ const dailySkills = [
   { title: "Eating Meals", emoji: "🍽️", steps: ["Sit at table", "Use spoon/fork", "Chew slowly", "Say thank you"] },
 ];
 
-type TabType = "letters" | "numbers" | "colors" | "skills";
+type TabType = "letters" | "numbers" | "colors" | "skills" | "phonics" | "abacus";
 
 const LearnPage = () => {
   const [activeTab, setActiveTab] = useState<TabType>("letters");
@@ -59,6 +74,8 @@ const LearnPage = () => {
     { id: "numbers" as const, label: "Numbers", icon: Hash, emoji: "🔢" },
     { id: "colors" as const, label: "Colors", icon: Palette, emoji: "🎨" },
     { id: "skills" as const, label: "Daily Skills", icon: Sparkles, emoji: "✨" },
+    { id: "phonics" as const, label: "Phonics", icon: Volume2, emoji: "🗣️" },
+    { id: "abacus" as const, label: "Abacus", icon: Calculator, emoji: "🧮" },
   ];
 
   const speak = (text: string) => {
@@ -175,6 +192,42 @@ const LearnPage = () => {
                     </ol>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {activeTab === "phonics" && (
+              <div className="text-center">
+                <div className="bg-primary/20 rounded-3xl p-8 max-w-md mx-auto">
+                  <div className="text-8xl mb-4">🗣️</div>
+                  <h3 className="text-2xl font-bold mb-4">Phonics Learning</h3>
+                  <p className="text-muted-foreground mb-6">
+                    Learn how each letter sounds with our voice teacher!
+                  </p>
+                  <Link
+                    to="/learn/phonics"
+                    className="btn-primary-large inline-flex"
+                  >
+                    Start Phonics Lesson
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "abacus" && (
+              <div className="text-center">
+                <div className="bg-success/20 rounded-3xl p-8 max-w-md mx-auto">
+                  <div className="text-8xl mb-4">🧮</div>
+                  <h3 className="text-2xl font-bold mb-4">Abacus Math</h3>
+                  <p className="text-muted-foreground mb-6">
+                    Learn counting and simple addition with our friendly teacher!
+                  </p>
+                  <Link
+                    to="/learn/abacus"
+                    className="btn-primary-large inline-flex"
+                  >
+                    Start Math Lesson
+                  </Link>
+                </div>
               </div>
             )}
           </div>

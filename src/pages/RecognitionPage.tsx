@@ -58,6 +58,8 @@ interface QuizQuestion {
   options: RecognitionItem[];
 }
 
+const MAX_QUESTIONS = 15;
+
 const PaintingPage = () => {
   const [activeTab, setActiveTab] = useState("learn");
   const [selectedCategory, setSelectedCategory] = useState("animals");
@@ -66,6 +68,7 @@ const PaintingPage = () => {
   const [quizAnswer, setQuizAnswer] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [questionsAnswered, setQuestionsAnswered] = useState(0);
+  const [usedQuestions, setUsedQuestions] = useState<Set<string>>(new Set());
 
   const currentItems = recognitionItems[selectedCategory];
   const currentItem = currentItems[currentItemIndex];
@@ -89,26 +92,31 @@ const PaintingPage = () => {
   };
 
   const generateQuiz = () => {
+    if (questionsAnswered >= MAX_QUESTIONS) return;
+
     const allItems = Object.values(recognitionItems).flat();
-    const correctAnswer = allItems[Math.floor(Math.random() * allItems.length)];
-    
+    let correctAnswer: RecognitionItem;
+    let attempts = 0;
+
+    // Find a question not yet used
+    do {
+      correctAnswer = allItems[Math.floor(Math.random() * allItems.length)];
+      attempts++;
+    } while (usedQuestions.has(correctAnswer.name) && attempts < 50);
+
     // Get 3 random wrong answers
     const wrongAnswers: RecognitionItem[] = [];
     while (wrongAnswers.length < 3) {
       const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-      if (randomItem.id !== correctAnswer.id && !wrongAnswers.find(w => w.id === randomItem.id)) {
+      if (randomItem.name !== correctAnswer.name && !wrongAnswers.find(w => w.name === randomItem.name)) {
         wrongAnswers.push(randomItem);
       }
     }
 
-    // Shuffle options
     const options = [...wrongAnswers, correctAnswer].sort(() => Math.random() - 0.5);
-    
-    setQuizQuestion({
-      question: `Where is the ${correctAnswer.name}?`,
-      correctAnswer,
-      options,
-    });
+
+    setUsedQuestions(prev => new Set([...prev, correctAnswer.name]));
+    setQuizQuestion({ question: `Where is the ${correctAnswer.name}?`, correctAnswer, options });
     setQuizAnswer(null);
   };
 
@@ -273,15 +281,40 @@ const PaintingPage = () => {
                   Score: {score} / {questionsAnswered}
                 </span>
               </div>
+              <p className="mt-2 text-muted-foreground">
+                Question {questionsAnswered} of {MAX_QUESTIONS}
+              </p>
             </div>
 
-            {!quizQuestion ? (
+            {questionsAnswered >= MAX_QUESTIONS && !quizQuestion ? (
+              <Card className="max-w-2xl mx-auto">
+                <CardContent className="p-8 text-center">
+                  <div className="text-8xl mb-6">🎉</div>
+                  <h2 className="text-3xl font-bold mb-4">Quiz Complete!</h2>
+                  <p className="text-xl text-muted-foreground mb-4">
+                    You got {score} out of {MAX_QUESTIONS} correct!
+                  </p>
+                  <Button 
+                    onClick={() => {
+                      setScore(0);
+                      setQuestionsAnswered(0);
+                      setUsedQuestions(new Set());
+                      setQuizQuestion(null);
+                    }} 
+                    size="lg" 
+                    className="btn-primary-large"
+                  >
+                    Play Again
+                  </Button>
+                </CardContent>
+              </Card>
+            ) : !quizQuestion ? (
               <Card className="max-w-2xl mx-auto">
                 <CardContent className="p-8 text-center">
                   <div className="text-8xl mb-6">🎯</div>
                   <h2 className="text-3xl font-bold mb-4">Ready to Play?</h2>
                   <p className="text-xl text-muted-foreground mb-8">
-                    Find the correct picture when asked!
+                    Find the correct picture! {MAX_QUESTIONS} questions total.
                   </p>
                   <Button onClick={generateQuiz} size="lg" className="btn-primary-large">
                     <HelpCircle className="w-8 h-8 mr-2" />
@@ -356,8 +389,12 @@ const PaintingPage = () => {
                           </h3>
                         </div>
                       )}
-                      <Button onClick={generateQuiz} size="lg" className="btn-primary-large">
-                        Next Question
+                      <Button 
+                        onClick={() => questionsAnswered < MAX_QUESTIONS ? generateQuiz() : setQuizQuestion(null)} 
+                        size="lg" 
+                        className="btn-primary-large"
+                      >
+                        {questionsAnswered < MAX_QUESTIONS ? "Next Question" : "See Results"}
                         <ChevronRight className="w-6 h-6 ml-2" />
                       </Button>
                     </div>

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { Mic, MicOff, Volume2, RotateCcw, ChevronRight, ChevronLeft, Star } from "lucide-react";
+import { Mic, MicOff, Volume2, RotateCcw, ChevronRight, ChevronLeft, Star, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -150,6 +151,12 @@ const SingingPage = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-4xl">
+        {/* Back Button */}
+        <Link to="/talent" className="inline-flex items-center gap-2 text-primary hover:underline mb-6">
+          <ArrowLeft className="w-5 h-5" />
+          Back to Talent Zone
+        </Link>
+
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
