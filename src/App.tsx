@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import PlayPage from "./pages/PlayPage";
 import LearnPage from "./pages/LearnPage";
+import PhonicsPage from "./pages/PhonicsPage";
+import AbacusPage from "./pages/AbacusPage";
 import EmotionsPage from "./pages/EmotionsPage";
 import MusicPage from "./pages/MusicPage";
 import ParentsPage from "./pages/ParentsPage";
@@ -28,6 +30,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/play" element={<PlayPage />} />
           <Route path="/learn" element={<LearnPage />} />
+          <Route path="/learn/phonics" element={<PhonicsPage />} />
+          <Route path="/learn/abacus" element={<AbacusPage />} />
           <Route path="/emotions" element={<EmotionsPage />} />
           <Route path="/music" element={<MusicPage />} />
           <Route path="/parents" element={<ParentsPage />} />

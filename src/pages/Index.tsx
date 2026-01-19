@@ -1,10 +1,32 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Gamepad2, BookOpen, Smile, Music, Users, Star, Brain } from "lucide-react";
+import { Gamepad2, BookOpen, Smile, Music, Users, Star, Brain, ChevronLeft, ChevronRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import NavigationCard from "@/components/home/NavigationCard";
-import heroImage from "@/assets/hero-children.png";
+import heroChild1 from "@/assets/hero-child-1.webp";
+import heroChild2 from "@/assets/hero-child-2.jpg";
+import heroChild3 from "@/assets/hero-child-3.jpg";
+
+const heroImages = [heroChild1, heroChild2, heroChild3];
 
 const Index = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + heroImages.length) % heroImages.length);
+  };
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -40,13 +62,47 @@ const Index = () => {
               </Link>
             </div>
             
-            {/* Hero Image */}
-            <div className="flex-1 animate-float">
-              <img
-                src={heroImage}
-                alt="Happy children learning together in a colorful garden"
-                className="w-full max-w-lg mx-auto rounded-3xl shadow-card"
-              />
+            {/* Hero Image Carousel */}
+            <div className="flex-1 relative">
+              <div className="relative">
+                <img
+                  src={heroImages[currentImageIndex]}
+                  alt="Happy children learning together"
+                  className="w-full max-w-lg mx-auto rounded-3xl shadow-card object-cover aspect-[4/3] transition-opacity duration-500"
+                />
+                
+                {/* Navigation Arrows */}
+                <button
+                  onClick={prevImage}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-card transition-colors"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft className="w-6 h-6 text-foreground" />
+                </button>
+                <button
+                  onClick={nextImage}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-card transition-colors"
+                  aria-label="Next image"
+                >
+                  <ChevronRight className="w-6 h-6 text-foreground" />
+                </button>
+                
+                {/* Dots Indicator */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                  {heroImages.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentImageIndex(index)}
+                      className={`w-3 h-3 rounded-full transition-all ${
+                        index === currentImageIndex
+                          ? "bg-primary w-6"
+                          : "bg-card/80"
+                      }`}
+                      aria-label={`Go to image ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

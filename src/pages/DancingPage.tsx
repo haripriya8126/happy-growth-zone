@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, Pause, RotateCcw, ChevronRight, ChevronLeft, Volume2, VolumeX } from "lucide-react";
+import { Play, Pause, RotateCcw, ChevronRight, ChevronLeft, Volume2, VolumeX, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -155,6 +156,12 @@ const DancingPage = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-4xl">
+        {/* Back Button */}
+        <Link to="/talent" className="inline-flex items-center gap-2 text-primary hover:underline mb-6">
+          <ArrowLeft className="w-5 h-5" />
+          Back to Talent Zone
+        </Link>
+
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
