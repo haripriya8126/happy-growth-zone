@@ -1,36 +1,32 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Gamepad2, BookOpen, Smile, Music, Users } from "lucide-react";
+import { Home, Activity, Calendar, BarChart3, BookOpen, Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const navItems = [
   { path: "/", label: "Home", icon: Home },
-  { path: "/play", label: "Play", icon: Gamepad2 },
-  { path: "/learn", label: "Learn", icon: BookOpen },
-  { path: "/emotions", label: "Feelings", icon: Smile },
-  { path: "/music", label: "Music", icon: Music },
-  { path: "/parents", label: "Parents", icon: Users },
+  { path: "/tracker", label: "Behavior Tracker", icon: Activity },
+  { path: "/routines", label: "Routine Builder", icon: Calendar },
+  { path: "/insights", label: "Insights", icon: BarChart3 },
+  { path: "/resources", label: "Resources", icon: BookOpen },
 ];
 
 const Header = () => {
   const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm shadow-soft">
+    <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
-          {/* Logo */}
-          <Link 
-            to="/" 
-            className="flex items-center gap-3 group"
-            aria-label="MindBloom Home"
-          >
-            <span className="text-4xl animate-wiggle" role="img" aria-hidden="true">🌱</span>
-            <span className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+        <div className="flex items-center justify-between h-16">
+          <Link to="/" className="flex items-center gap-2.5">
+            <span className="text-2xl">🌱</span>
+            <span className="text-xl font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               MindBloom
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
@@ -38,54 +34,54 @@ const Header = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`
-                    flex items-center gap-2 px-5 py-3 rounded-2xl text-lg font-semibold
-                    transition-all duration-300 ease-out
-                    ${isActive 
-                      ? "bg-primary text-primary-foreground shadow-button" 
-                      : "hover:bg-muted"
-                    }
-                  `}
-                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
                 >
-                  <Icon className="w-5 h-5" aria-hidden="true" />
+                  <Icon className="w-4 h-4" />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
+
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden p-2 rounded-lg hover:bg-muted"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
-        {/* Mobile Navigation */}
-        <nav 
-          className="lg:hidden pb-4 overflow-x-auto scrollbar-hide" 
-          aria-label="Mobile navigation"
-        >
-          <div className="flex gap-2 min-w-max">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`
-                    flex flex-col items-center gap-1 px-4 py-3 rounded-2xl text-sm font-semibold
-                    transition-all duration-300 ease-out min-w-[80px]
-                    ${isActive 
-                      ? "bg-primary text-primary-foreground shadow-button" 
-                      : "bg-muted hover:bg-muted/80"
-                    }
-                  `}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  <Icon className="w-6 h-6" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
+        {/* Mobile Nav */}
+        {mobileOpen && (
+          <nav className="lg:hidden pb-4 border-t border-border pt-3 animate-fade-in">
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.path;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:bg-muted"
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        )}
       </div>
     </header>
   );
