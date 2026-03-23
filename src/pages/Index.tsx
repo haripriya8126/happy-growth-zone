@@ -1,211 +1,174 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Gamepad2, BookOpen, Smile, Music, Users, Star, Brain, ChevronLeft, ChevronRight } from "lucide-react";
+import { Activity, Calendar, BarChart3, BookOpen, Shield, Heart, ArrowRight, Users, Sparkles } from "lucide-react";
 import Layout from "@/components/layout/Layout";
-import NavigationCard from "@/components/home/NavigationCard";
-import heroChild1 from "@/assets/hero-child-1.webp";
-import heroChild2 from "@/assets/hero-child-2.jpg";
-import heroChild3 from "@/assets/hero-child-3.jpg";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
-const heroImages = [heroChild1, heroChild2, heroChild3];
+const features = [
+  {
+    icon: Activity,
+    title: "Behavior Tracker",
+    description: "Log moods, activities, triggers and notes. See patterns over time.",
+    to: "/tracker",
+    color: "text-primary",
+    bg: "bg-primary/10",
+  },
+  {
+    icon: Calendar,
+    title: "Routine Builder",
+    description: "Create visual daily schedules that bring structure and comfort.",
+    to: "/routines",
+    color: "text-secondary",
+    bg: "bg-secondary/10",
+  },
+  {
+    icon: BarChart3,
+    title: "Smart Insights",
+    description: "Understand patterns with simple charts and supportive observations.",
+    to: "/insights",
+    color: "text-accent",
+    bg: "bg-accent/10",
+  },
+  {
+    icon: BookOpen,
+    title: "Resources",
+    description: "Tips, activities, and guidance written with care for caregivers.",
+    to: "/resources",
+    color: "text-joy",
+    bg: "bg-joy/10",
+  },
+];
+
+const trustPoints = [
+  { icon: Shield, text: "Privacy First — Your data never leaves your device" },
+  { icon: Heart, text: "Built with empathy for every family" },
+  { icon: Users, text: "Designed for parents, caregivers & teachers" },
+];
 
 const Index = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + heroImages.length) % heroImages.length);
-  };
-
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="hero-gradient py-12 md:py-20">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-            {/* Welcome Text */}
-            <div className="flex-1 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 bg-card rounded-full px-4 py-2 mb-6 shadow-soft animate-slide-up">
-                <span className="text-2xl">🌱</span>
-                <span className="font-semibold text-primary">Welcome to MindBloom</span>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 animate-slide-up" style={{ animationDelay: '100ms' }}>
-                <span className="bg-gradient-to-r from-primary via-calm to-secondary bg-clip-text text-transparent">
-                  Learn, Play & Grow
-                </span>
-                <br />
-                <span className="text-foreground">Together! 🌈</span>
-              </h1>
-              
-              <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0 animate-slide-up" style={{ animationDelay: '200ms' }}>
-                A safe and joyful place where every child can explore, learn, and bloom at their own pace.
-              </p>
-              
-              <Link
-                to="/play"
-                className="btn-primary-large inline-flex items-center gap-3 animate-slide-up"
-                style={{ animationDelay: '300ms' }}
-              >
-                <Gamepad2 className="w-7 h-7" />
-                Start Playing!
+      {/* Hero */}
+      <section className="hero-gradient py-16 md:py-24">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 bg-card rounded-full px-4 py-1.5 mb-6 shadow-sm border border-border text-sm animate-slide-up">
+              <Sparkles className="w-4 h-4 text-accent" />
+              <span className="text-muted-foreground">A supportive tool for caregivers</span>
+            </div>
+
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-5 leading-tight animate-slide-up" style={{ animationDelay: "100ms" }}>
+              Supporting Every Child's Growth,{" "}
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                One Step at a Time
+              </span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 animate-slide-up" style={{ animationDelay: "200ms" }}>
+              A smart and simple platform for caregivers to track behavior, build routines, and understand children with developmental needs.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 animate-slide-up" style={{ animationDelay: "300ms" }}>
+              <Button asChild size="lg" className="rounded-full px-8 text-base shadow-sm">
+                <Link to="/tracker">
+                  <Activity className="w-5 h-5 mr-2" />
+                  Start Tracking
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="rounded-full px-8 text-base">
+                <Link to="#features">
+                  Explore Features
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+
+            {/* Trust lines */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-slide-up" style={{ animationDelay: "400ms" }}>
+              <p className="text-muted-foreground text-sm italic">"You're not alone"</p>
+              <span className="hidden sm:inline text-border">•</span>
+              <p className="text-muted-foreground text-sm italic">"Every small step matters"</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="py-16 px-4">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="section-title">
+            Everything You Need <span className="text-primary">🌿</span>
+          </h2>
+          <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
+            Simple, thoughtful tools designed to help you support your child's development journey.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-5">
+            {features.map((f, i) => (
+              <Link key={f.to} to={f.to} className="group">
+                <Card className="h-full border border-border hover:border-primary/30 hover:shadow-md transition-all duration-300 group-hover:scale-[1.02]">
+                  <CardContent className="p-6 flex items-start gap-4">
+                    <div className={`rounded-xl p-3 ${f.bg} shrink-0`}>
+                      <f.icon className={`w-6 h-6 ${f.color}`} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground mb-1">{f.title}</h3>
+                      <p className="text-sm text-muted-foreground">{f.description}</p>
+                    </div>
+                  </CardContent>
+                </Card>
               </Link>
-            </div>
-            
-            {/* Hero Image Carousel */}
-            <div className="flex-1 relative">
-              <div className="relative">
-                <img
-                  src={heroImages[currentImageIndex]}
-                  alt="Happy children learning together"
-                  className="w-full max-w-lg mx-auto rounded-3xl shadow-card object-cover aspect-[4/3] transition-opacity duration-500"
-                />
-                
-                {/* Navigation Arrows */}
-                <button
-                  onClick={prevImage}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-card transition-colors"
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft className="w-6 h-6 text-foreground" />
-                </button>
-                <button
-                  onClick={nextImage}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-card transition-colors"
-                  aria-label="Next image"
-                >
-                  <ChevronRight className="w-6 h-6 text-foreground" />
-                </button>
-                
-                {/* Dots Indicator */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                  {heroImages.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentImageIndex(index)}
-                      className={`w-3 h-3 rounded-full transition-all ${
-                        index === currentImageIndex
-                          ? "bg-primary w-6"
-                          : "bg-card/80"
-                      }`}
-                      aria-label={`Go to image ${index + 1}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Navigation Cards */}
+      {/* Smart Insights Highlight */}
+      <section className="py-16 px-4 bg-muted/40">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h2 className="section-title">
+            Smart Insights That Help <span className="text-accent">✨</span>
+          </h2>
+          <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
+            MindBloom gently analyzes your entries and surfaces helpful observations — no jargon, no judgment.
+          </p>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            {[
+              { text: "Better mood observed during structured routines", emoji: "📈" },
+              { text: "Evenings show more anxious patterns", emoji: "🌙" },
+              { text: "Noise appears as a common trigger", emoji: "🔊" },
+            ].map((insight, i) => (
+              <Card key={i} className="border border-border">
+                <CardContent className="p-5 text-center">
+                  <div className="text-3xl mb-3">{insight.emoji}</div>
+                  <p className="text-sm text-foreground font-medium">{insight.text}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust & Safety */}
       <section className="py-16 px-4">
-        <div className="container mx-auto">
-          <h2 className="section-title">
-            What would you like to do? ✨
-          </h2>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <NavigationCard
-              to="/play"
-              icon={Gamepad2}
-              emoji="🎮"
-              title="Play & Learn"
-              description="Fun games to help you learn!"
-              gradientClass="card-gradient-primary"
-              delay={100}
-            />
-            <NavigationCard
-              to="/learn"
-              icon={BookOpen}
-              emoji="📚"
-              title="Learning Zone"
-              description="Letters, numbers & more!"
-              gradientClass="card-gradient-success"
-              delay={200}
-            />
-            <NavigationCard
-              to="/emotions"
-              icon={Smile}
-              emoji="😊"
-              title="Feelings"
-              description="How are you feeling today?"
-              gradientClass="card-gradient-joy"
-              delay={300}
-            />
-            <NavigationCard
-              to="/music"
-              icon={Music}
-              emoji="🎵"
-              title="Music & Sounds"
-              description="Relax with calming music!"
-              gradientClass="card-gradient-calm"
-              delay={400}
-            />
-            <NavigationCard
-              to="/talent"
-              icon={Star}
-              emoji="🌟"
-              title="Talent Zone"
-              description="Sing, dance & paint!"
-              gradientClass="card-gradient-success"
-              delay={500}
-            />
-            <NavigationCard
-              to="/recognition"
-              icon={Brain}
-              emoji="🧠"
-              title="Recognition"
-              description="Learn to recognize things!"
-              gradientClass="card-gradient-primary"
-              delay={600}
-            />
-            <NavigationCard
-              to="/parents"
-              icon={Users}
-              emoji="👨‍👩‍👧"
-              title="For Parents"
-              description="Tips & resources"
-              gradientClass="bg-muted"
-              delay={700}
-            />
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="section-title">Built on Trust <span className="text-secondary">🛡️</span></h2>
+          <div className="space-y-4">
+            {trustPoints.map((tp, i) => (
+              <div key={i} className="flex items-center gap-4 bg-card rounded-xl p-4 border border-border animate-slide-up" style={{ animationDelay: `${i * 100}ms` }}>
+                <div className="bg-secondary/10 rounded-lg p-2.5">
+                  <tp.icon className="w-5 h-5 text-secondary" />
+                </div>
+                <p className="text-foreground font-medium">{tp.text}</p>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
 
-      {/* Features Section */}
-      <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="section-title">
-            Why MindBloom? 🌻
-          </h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center animate-slide-up" style={{ animationDelay: '100ms' }}>
-              <div className="text-6xl mb-4">🛡️</div>
-              <h3 className="text-xl font-bold mb-2">Safe & Calm</h3>
-              <p className="text-muted-foreground">No ads, no pop-ups. Just a peaceful learning space.</p>
-            </div>
-            <div className="text-center animate-slide-up" style={{ animationDelay: '200ms' }}>
-              <div className="text-6xl mb-4">🎯</div>
-              <h3 className="text-xl font-bold mb-2">Easy to Use</h3>
-              <p className="text-muted-foreground">Large buttons and simple words for everyone.</p>
-            </div>
-            <div className="text-center animate-slide-up" style={{ animationDelay: '300ms' }}>
-              <div className="text-6xl mb-4">⭐</div>
-              <h3 className="text-xl font-bold mb-2">Fun Learning</h3>
-              <p className="text-muted-foreground">Games and activities that make learning joyful!</p>
-            </div>
+          <div className="mt-8 bg-accent/10 rounded-xl p-5 border border-accent/20 text-center">
+            <p className="text-sm text-muted-foreground">
+              <strong className="text-foreground">Disclaimer:</strong> MindBloom is a supportive tool and not a substitute for professional medical or psychological advice.
+            </p>
           </div>
         </div>
       </section>
