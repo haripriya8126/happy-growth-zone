@@ -69,7 +69,7 @@ const DancingPage = () => {
   const [isSlowMode, setIsSlowMode] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const currentRoutine = danceRoutines[currentRoutineIndex];
   const currentStep = currentRoutine.steps[currentStepIndex];
