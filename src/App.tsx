@@ -4,10 +4,18 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import BehaviorTrackerPage from "./pages/BehaviorTrackerPage";
-import RoutineBuilderPage from "./pages/RoutineBuilderPage";
-import InsightsPage from "./pages/InsightsPage";
-import ResourcesPage from "./pages/ResourcesPage";
+import PlayPage from "./pages/PlayPage";
+import LearnPage from "./pages/LearnPage";
+import PhonicsPage from "./pages/PhonicsPage";
+import AbacusPage from "./pages/AbacusPage";
+import EmotionsPage from "./pages/EmotionsPage";
+import MusicPage from "./pages/MusicPage";
+import ParentsPage from "./pages/ParentsPage";
+import TalentPage from "./pages/TalentPage";
+import SingingPage from "./pages/SingingPage";
+import DancingPage from "./pages/DancingPage";
+import PaintingPage from "./pages/PaintingPage";
+import RecognitionPage from "./pages/RecognitionPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,10 +28,19 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/tracker" element={<BehaviorTrackerPage />} />
-          <Route path="/routines" element={<RoutineBuilderPage />} />
-          <Route path="/insights" element={<InsightsPage />} />
-          <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/play" element={<PlayPage />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/learn/phonics" element={<PhonicsPage />} />
+          <Route path="/learn/abacus" element={<AbacusPage />} />
+          <Route path="/emotions" element={<EmotionsPage />} />
+          <Route path="/music" element={<MusicPage />} />
+          <Route path="/parents" element={<ParentsPage />} />
+          <Route path="/talent" element={<TalentPage />} />
+          <Route path="/talent/singing" element={<SingingPage />} />
+          <Route path="/talent/dancing" element={<DancingPage />} />
+          <Route path="/talent/painting" element={<PaintingPage />} />
+          <Route path="/recognition" element={<RecognitionPage />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

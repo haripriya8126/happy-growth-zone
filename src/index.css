@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,60 +6,65 @@
 
 @layer base {
   :root {
-    --background: 210 30% 98%;
-    --foreground: 220 25% 20%;
+    /* Soft, calming cream background */
+    --background: 40 33% 98%;
+    --foreground: 250 25% 25%;
 
+    /* Cards are pure white for contrast */
     --card: 0 0% 100%;
-    --card-foreground: 220 25% 20%;
+    --card-foreground: 250 25% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 20%;
+    --popover-foreground: 250 25% 25%;
 
-    /* Primary: Calming blue */
-    --primary: 220 65% 60%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary: Soft lavender - calming and friendly */
+    --primary: 270 50% 70%;
+    --primary-foreground: 270 50% 15%;
 
-    /* Secondary: Soft green - growth */
-    --secondary: 155 40% 55%;
-    --secondary-foreground: 0 0% 100%;
+    /* Secondary: Mint green - growth and nature */
+    --secondary: 160 45% 75%;
+    --secondary-foreground: 160 45% 20%;
 
-    /* Muted */
-    --muted: 210 30% 94%;
-    --muted-foreground: 220 15% 50%;
+    /* Muted: Soft blue for backgrounds */
+    --muted: 210 40% 94%;
+    --muted-foreground: 210 25% 45%;
 
-    /* Accent: Lavender */
-    --accent: 260 45% 70%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent: Warm coral - encouraging */
+    --accent: 15 80% 75%;
+    --accent-foreground: 15 60% 25%;
 
-    /* Success */
-    --success: 155 50% 50%;
-    --success-foreground: 0 0% 100%;
+    /* Success: Sunshine yellow */
+    --success: 45 90% 70%;
+    --success-foreground: 45 80% 20%;
 
     /* Calm: Sky blue */
-    --calm: 200 60% 72%;
-    --calm-foreground: 200 50% 20%;
+    --calm: 200 70% 80%;
+    --calm-foreground: 200 50% 25%;
 
-    /* Joy / Warm */
-    --joy: 25 75% 65%;
-    --joy-foreground: 0 0% 100%;
+    /* Joy: Peach */
+    --joy: 25 85% 80%;
+    --joy-foreground: 25 70% 25%;
 
-    --destructive: 0 55% 60%;
+    --destructive: 0 60% 70%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 220 65% 60%;
+    --border: 250 20% 90%;
+    --input: 250 20% 90%;
+    --ring: 270 50% 70%;
 
-    --radius: 0.75rem;
+    --radius: 1.25rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(220 65% 96%) 0%, hsl(260 40% 96%) 50%, hsl(155 30% 96%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(220 65% 60%), hsl(260 45% 70%));
-    --gradient-success: linear-gradient(135deg, hsl(155 50% 50%), hsl(170 45% 55%));
-    --gradient-calm: linear-gradient(135deg, hsl(200 60% 72%), hsl(220 55% 75%));
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(270 50% 75%), hsl(200 60% 80%));
+    --gradient-success: linear-gradient(135deg, hsl(45 90% 75%), hsl(35 85% 75%));
+    --gradient-calm: linear-gradient(135deg, hsl(160 45% 80%), hsl(200 70% 85%));
+    --gradient-joy: linear-gradient(135deg, hsl(15 80% 80%), hsl(45 90% 80%));
+    --gradient-hero: linear-gradient(180deg, hsl(270 50% 95%) 0%, hsl(40 33% 98%) 100%);
 
-    --shadow-soft: 0 2px 15px -3px hsl(220 30% 50% / 0.1);
-    --shadow-card: 0 4px 20px -6px hsl(220 30% 50% / 0.12);
-    --shadow-button: 0 4px 14px -4px hsl(220 65% 50% / 0.25);
+    /* Shadows - soft and friendly */
+    --shadow-soft: 0 4px 20px -4px hsl(270 30% 70% / 0.25);
+    --shadow-card: 0 8px 30px -8px hsl(270 30% 60% / 0.2);
+    --shadow-button: 0 6px 20px -6px hsl(270 40% 60% / 0.35);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -78,24 +83,76 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', 'Nunito', system-ui, sans-serif;
-    font-size: 16px;
+    @apply bg-background text-foreground font-nunito antialiased;
+    font-size: 18px;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
-    font-family: 'Nunito', 'Inter', system-ui, sans-serif;
   }
 }
 
 @layer components {
-  .hero-gradient {
-    background: var(--gradient-hero);
+  .btn-primary-large {
+    @apply bg-primary text-primary-foreground px-8 py-6 text-2xl font-bold rounded-3xl;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-105;
+    @apply focus:outline-none focus:ring-4 focus:ring-primary/40;
+    @apply active:scale-100;
+    box-shadow: var(--shadow-button);
+  }
+
+  .btn-primary-large:hover {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-nav {
+    @apply flex flex-col items-center justify-center gap-3 p-6 rounded-3xl;
+    @apply bg-card shadow-card border-2 border-transparent;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-105 hover:border-primary/30;
+    @apply focus:outline-none focus:ring-4 focus:ring-primary/30;
+    min-height: 160px;
+    min-width: 160px;
+  }
+
+  .card-interactive {
+    @apply bg-card rounded-3xl shadow-card p-6;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-102 hover:shadow-soft;
+    @apply cursor-pointer;
+  }
+
+  .game-card {
+    @apply bg-card rounded-3xl shadow-card p-8;
+    @apply flex flex-col items-center justify-center gap-4;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-105;
+    @apply cursor-pointer select-none;
+    min-height: 180px;
+  }
+
+  .emotion-card {
+    @apply bg-card rounded-full shadow-card p-6;
+    @apply flex flex-col items-center justify-center gap-2;
+    @apply transition-all duration-500 ease-out;
+    @apply hover:scale-110;
+    @apply cursor-pointer;
+    width: 140px;
+    height: 140px;
+  }
+
+  .page-container {
+    @apply min-h-screen px-4 py-8 md:px-8 lg:px-16;
   }
 
   .section-title {
-    @apply text-2xl md:text-3xl font-extrabold text-center mb-8 text-foreground;
+    @apply text-3xl md:text-4xl font-extrabold text-center mb-8;
+    @apply bg-gradient-to-r from-primary to-calm bg-clip-text text-transparent;
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
   }
 
   .card-gradient-primary {
@@ -109,6 +166,10 @@
   .card-gradient-calm {
     background: var(--gradient-calm);
   }
+
+  .card-gradient-joy {
+    background: var(--gradient-joy);
+  }
 }
 
 @layer utilities {
@@ -117,60 +178,111 @@
   }
 }
 
-/* Animations */
-@keyframes slide-up {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fade-in {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
+/* Gentle animations */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
 }
 
 @keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
 
-.animate-slide-up {
-  animation: slide-up 0.5s ease-out forwards;
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.4s ease-out forwards;
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
 
+.animate-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
 .animate-pulse-soft {
   animation: pulse-soft 2s ease-in-out infinite;
 }
 
-/* Delay utilities */
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+/* Delay utilities for staggered animations */
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
 
-/* Focus styles */
+/* Focus styles for accessibility */
 *:focus-visible {
-  @apply outline-none ring-2 ring-primary/40 ring-offset-2 ring-offset-background;
+  @apply outline-none ring-4 ring-primary/40 ring-offset-2 ring-offset-background;
 }
 
-/* Touch targets */
+/* Large touch targets */
 button, a, [role="button"] {
   min-height: 44px;
+  min-width: 44px;
 }
 
-/* Reduced motion */
+/* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
