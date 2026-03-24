@@ -1,11 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Gamepad2, BookOpen, Smile, Music, Users } from "lucide-react";
+import { Home, Gamepad2, BookOpen, Smile, Music, Users, Heart } from "lucide-react";
+import StarCounter from "@/components/rewards/StarCounter";
 
 const navItems = [
   { path: "/", label: "Home", icon: Home },
   { path: "/play", label: "Play", icon: Gamepad2 },
   { path: "/learn", label: "Learn", icon: BookOpen },
   { path: "/emotions", label: "Feelings", icon: Smile },
+  { path: "/mood", label: "Mood", icon: Heart },
   { path: "/music", label: "Music", icon: Music },
   { path: "/parents", label: "Parents", icon: Users },
 ];
@@ -29,31 +31,36 @@ const Header = () => {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`
-                    flex items-center gap-2 px-5 py-3 rounded-2xl text-lg font-semibold
-                    transition-all duration-300 ease-out
-                    ${isActive 
-                      ? "bg-primary text-primary-foreground shadow-button" 
-                      : "hover:bg-muted"
-                    }
-                  `}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  <Icon className="w-5 h-5" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+          {/* Star Counter */}
+          <div className="flex items-center gap-4">
+            <StarCounter />
+
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.path;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`
+                      flex items-center gap-2 px-5 py-3 rounded-2xl text-lg font-semibold
+                      transition-all duration-300 ease-out
+                      ${isActive 
+                        ? "bg-primary text-primary-foreground shadow-button" 
+                        : "hover:bg-muted"
+                      }
+                    `}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
