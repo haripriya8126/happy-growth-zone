@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Gamepad2, BookOpen, Smile, Music, Users, Star, Brain, ChevronLeft, ChevronRight } from "lucide-react";
+import { Gamepad2, BookOpen, Smile, Music, Users, Star, Brain, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import NavigationCard from "@/components/home/NavigationCard";
 import heroChild1 from "@/assets/hero-child-1.webp";
@@ -74,17 +74,17 @@ const Index = () => {
                 {/* Navigation Arrows */}
                 <button
                   onClick={prevImage}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-card transition-colors"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-3 shadow-lg hover:bg-card transition-colors"
                   aria-label="Previous image"
                 >
-                  <ChevronLeft className="w-6 h-6 text-foreground" />
+                  <ChevronLeft className="w-7 h-7 text-foreground" />
                 </button>
                 <button
                   onClick={nextImage}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-card transition-colors"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm rounded-full p-3 shadow-lg hover:bg-card transition-colors"
                   aria-label="Next image"
                 >
-                  <ChevronRight className="w-6 h-6 text-foreground" />
+                  <ChevronRight className="w-7 h-7 text-foreground" />
                 </button>
                 
                 {/* Dots Indicator */}
@@ -115,7 +115,7 @@ const Index = () => {
             What would you like to do? ✨
           </h2>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-6xl mx-auto">
             <NavigationCard
               to="/play"
               icon={Gamepad2}
@@ -142,6 +142,15 @@ const Index = () => {
               description="How are you feeling today?"
               gradientClass="card-gradient-joy"
               delay={300}
+            />
+            <NavigationCard
+              to="/mood"
+              icon={Heart}
+              emoji="💛"
+              title="Mood Tracker"
+              description="Track how you feel!"
+              gradientClass="card-gradient-calm"
+              delay={350}
             />
             <NavigationCard
               to="/music"
@@ -203,8 +212,8 @@ const Index = () => {
             </div>
             <div className="text-center animate-slide-up" style={{ animationDelay: '300ms' }}>
               <div className="text-6xl mb-4">⭐</div>
-              <h3 className="text-xl font-bold mb-2">Fun Learning</h3>
-              <p className="text-muted-foreground">Games and activities that make learning joyful!</p>
+              <h3 className="text-xl font-bold mb-2">Earn Stars!</h3>
+              <p className="text-muted-foreground">Complete activities and collect stars as you learn!</p>
             </div>
           </div>
         </div>
