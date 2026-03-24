@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import AlphabetCard from "@/components/learning/AlphabetCard";
 import NumberCard from "@/components/learning/NumberCard";
+import VisualLearningCard from "@/components/learning/VisualLearningCard";
 
 const alphabets = [
   { letter: "A", word: "Apple", emoji: "🍎" },
@@ -57,17 +58,28 @@ const colors = [
 ];
 
 const dailySkills = [
-  { title: "Brushing Teeth", emoji: "🪥", steps: ["Get toothbrush", "Add toothpaste", "Brush gently", "Rinse mouth"] },
-  { title: "Washing Hands", emoji: "🧼", steps: ["Turn on water", "Add soap", "Rub hands", "Rinse and dry"] },
-  { title: "Getting Dressed", emoji: "👕", steps: ["Pick clothes", "Put on shirt", "Put on pants", "Put on shoes"] },
-  { title: "Eating Meals", emoji: "🍽️", steps: ["Sit at table", "Use spoon/fork", "Chew slowly", "Say thank you"] },
+  { 
+    title: "Brushing Teeth", emoji: "🪥",
+    steps: ["Get your toothbrush", "Put toothpaste on it", "Brush gently up and down", "Rinse your mouth with water"]
+  },
+  { 
+    title: "Washing Hands", emoji: "🧼",
+    steps: ["Turn on the water", "Put soap on your hands", "Rub hands together for 20 seconds", "Rinse and dry with a towel"]
+  },
+  { 
+    title: "Getting Dressed", emoji: "👕",
+    steps: ["Pick your clothes for today", "Put on your shirt", "Put on your pants", "Put on your shoes"]
+  },
+  { 
+    title: "Eating Meals", emoji: "🍽️",
+    steps: ["Sit at the table", "Use your spoon or fork", "Chew your food slowly", "Say thank you when done"]
+  },
 ];
 
 type TabType = "letters" | "numbers" | "colors" | "skills" | "phonics" | "abacus";
 
 const LearnPage = () => {
   const [activeTab, setActiveTab] = useState<TabType>("letters");
-  const [selectedItem, setSelectedItem] = useState<string | null>(null);
 
   const tabs = [
     { id: "letters" as const, label: "Letters", icon: Type, emoji: "🔤" },
@@ -98,29 +110,23 @@ const LearnPage = () => {
 
           {/* Tab Navigation */}
           <div className="flex flex-wrap justify-center gap-3 mb-10">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    setSelectedItem(null);
-                  }}
-                  className={`
-                    flex items-center gap-2 px-6 py-4 rounded-2xl text-lg font-bold
-                    transition-all duration-300
-                    ${activeTab === tab.id
-                      ? "bg-primary text-primary-foreground shadow-lg scale-105"
-                      : "bg-card shadow-md hover:shadow-lg"
-                    }
-                  `}
-                >
-                  <span className="text-2xl">{tab.emoji}</span>
-                  <span className="hidden sm:inline">{tab.label}</span>
-                </button>
-              );
-            })}
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`
+                  flex items-center gap-2 px-6 py-4 rounded-2xl text-lg font-bold
+                  transition-all duration-300
+                  ${activeTab === tab.id
+                    ? "bg-primary text-primary-foreground shadow-lg scale-105"
+                    : "bg-card shadow-md hover:shadow-lg hover:scale-102"
+                  }
+                `}
+              >
+                <span className="text-2xl">{tab.emoji}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+              </button>
+            ))}
           </div>
 
           {/* Content */}
@@ -157,8 +163,8 @@ const LearnPage = () => {
                     onClick={() => speak(`${color.name}. Like ${color.example}`)}
                     className="game-card"
                   >
-                    <div className={`w-20 h-20 rounded-full ${color.color} shadow-lg`} />
-                    <span className="text-4xl">{color.emoji}</span>
+                    <div className={`w-24 h-24 rounded-full ${color.color} shadow-lg`} />
+                    <span className="text-5xl">{color.emoji}</span>
                     <span className="text-2xl font-bold">{color.name}</span>
                     <span className="text-sm text-muted-foreground">{color.example}</span>
                   </button>
@@ -167,47 +173,32 @@ const LearnPage = () => {
             )}
 
             {activeTab === "skills" && (
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-8">
                 {dailySkills.map((skill) => (
-                  <div
+                  <VisualLearningCard
                     key={skill.title}
-                    className="bg-card rounded-3xl shadow-card p-6"
-                  >
-                    <div className="flex items-center gap-4 mb-6">
-                      <span className="text-5xl">{skill.emoji}</span>
-                      <h3 className="text-2xl font-bold">{skill.title}</h3>
-                    </div>
-                    <ol className="space-y-3">
-                      {skill.steps.map((step, index) => (
-                        <li
-                          key={index}
-                          className="flex items-center gap-4 p-3 bg-muted rounded-xl"
-                        >
-                          <span className="w-10 h-10 flex items-center justify-center bg-secondary text-secondary-foreground rounded-full font-bold text-lg">
-                            {index + 1}
-                          </span>
-                          <span className="text-lg">{step}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
+                    title={skill.title}
+                    emoji={skill.emoji}
+                    steps={skill.steps}
+                    color="bg-card shadow-card"
+                  />
                 ))}
               </div>
             )}
 
             {activeTab === "phonics" && (
               <div className="text-center">
-                <div className="bg-primary/20 rounded-3xl p-8 max-w-md mx-auto">
-                  <div className="text-8xl mb-4">🗣️</div>
-                  <h3 className="text-2xl font-bold mb-4">Phonics Learning</h3>
-                  <p className="text-muted-foreground mb-6">
+                <div className="bg-primary/20 rounded-3xl p-10 max-w-md mx-auto">
+                  <div className="text-[100px] mb-4">🗣️</div>
+                  <h3 className="text-3xl font-bold mb-4">Phonics Learning</h3>
+                  <p className="text-lg text-muted-foreground mb-8">
                     Learn how each letter sounds with our voice teacher!
                   </p>
                   <Link
                     to="/learn/phonics"
-                    className="btn-primary-large inline-flex"
+                    className="btn-primary-large inline-flex text-xl"
                   >
-                    Start Phonics Lesson
+                    ▶ Start Phonics Lesson
                   </Link>
                 </div>
               </div>
@@ -215,17 +206,17 @@ const LearnPage = () => {
 
             {activeTab === "abacus" && (
               <div className="text-center">
-                <div className="bg-success/20 rounded-3xl p-8 max-w-md mx-auto">
-                  <div className="text-8xl mb-4">🧮</div>
-                  <h3 className="text-2xl font-bold mb-4">Abacus Math</h3>
-                  <p className="text-muted-foreground mb-6">
+                <div className="bg-success/20 rounded-3xl p-10 max-w-md mx-auto">
+                  <div className="text-[100px] mb-4">🧮</div>
+                  <h3 className="text-3xl font-bold mb-4">Abacus Math</h3>
+                  <p className="text-lg text-muted-foreground mb-8">
                     Learn counting and simple addition with our friendly teacher!
                   </p>
                   <Link
                     to="/learn/abacus"
-                    className="btn-primary-large inline-flex"
+                    className="btn-primary-large inline-flex text-xl"
                   >
-                    Start Math Lesson
+                    ▶ Start Math Lesson
                   </Link>
                 </div>
               </div>
