@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Smile, Heart, ThumbsUp } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import EmotionCard from "@/components/emotions/EmotionCard";
-import { useReward } from "@/contexts/RewardContext";
 
 const emotions = [
   { emoji: "😊", name: "Happy", color: "bg-success/30", message: "That's wonderful! Keep smiling!" },
@@ -26,7 +25,6 @@ const calmingActivities = [
 
 const EmotionsPage = () => {
   const [selectedEmotion, setSelectedEmotion] = useState<typeof emotions[0] | null>(null);
-  const { addStars, triggerCelebration } = useReward();
 
   const speak = (text: string) => {
     if ('speechSynthesis' in window) {
@@ -40,8 +38,6 @@ const EmotionsPage = () => {
   const handleEmotionClick = (emotion: typeof emotions[0]) => {
     setSelectedEmotion(emotion);
     speak(`I feel ${emotion.name}. ${emotion.message}`);
-    addStars(1);
-    triggerCelebration("You shared your feelings! 💛");
   };
 
   return (
@@ -100,10 +96,10 @@ const EmotionsPage = () => {
                 <button
                   key={activity.title}
                   onClick={() => speak(`${activity.title}. ${activity.description}`)}
-                  className="flex flex-col items-center gap-2 p-5 bg-muted rounded-2xl hover:scale-105 transition-transform"
+                  className="flex flex-col items-center gap-2 p-4 bg-muted rounded-2xl hover:scale-105 transition-transform"
                 >
-                  <span className="text-5xl">{activity.emoji}</span>
-                  <span className="font-bold text-lg">{activity.title}</span>
+                  <span className="text-4xl">{activity.emoji}</span>
+                  <span className="font-bold">{activity.title}</span>
                   <span className="text-sm text-muted-foreground text-center">{activity.description}</span>
                 </button>
               ))}

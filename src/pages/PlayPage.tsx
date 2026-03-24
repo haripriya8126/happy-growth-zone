@@ -6,7 +6,6 @@ import ColorMatchGame from "@/components/games/ColorMatchGame";
 import ShapeMatchGame from "@/components/games/ShapeMatchGame";
 import FruitCuttingGame from "@/components/games/FruitCuttingGame";
 import PlaydoughGame from "@/components/games/PlaydoughGame";
-import { useReward } from "@/contexts/RewardContext";
 
 type GameType = "memory" | "colors" | "shapes" | "cutting" | "playdough" | null;
 
@@ -20,12 +19,6 @@ const games = [
 
 const PlayPage = () => {
   const [selectedGame, setSelectedGame] = useState<GameType>(null);
-  const { addStars, triggerCelebration } = useReward();
-
-  const handleGameComplete = () => {
-    addStars(1);
-    triggerCelebration();
-  };
 
   const renderGame = () => {
     switch (selectedGame) {
@@ -50,7 +43,7 @@ const PlayPage = () => {
           {!selectedGame ? (
             <>
               <p className="text-center text-xl text-muted-foreground mb-10">Choose a fun game to play!</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {games.map((game, index) => {
                   const Icon = game.icon;
                   return (
@@ -60,10 +53,10 @@ const PlayPage = () => {
                       className={`btn-nav w-full animate-pop-in opacity-0 ${game.gradient}`}
                       style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
                     >
-                      <span className="text-7xl">{game.emoji}</span>
+                      <span className="text-6xl">{game.emoji}</span>
                       <Icon className="w-8 h-8 text-foreground/80" />
                       <span className="text-2xl font-bold">{game.title}</span>
-                      <span className="text-muted-foreground text-lg">{game.description}</span>
+                      <span className="text-muted-foreground">{game.description}</span>
                     </button>
                   );
                 })}
@@ -71,7 +64,7 @@ const PlayPage = () => {
             </>
           ) : (
             <div className="flex flex-col items-center gap-8">
-              <button onClick={() => setSelectedGame(null)} className="btn-primary-large bg-muted text-foreground text-xl">
+              <button onClick={() => setSelectedGame(null)} className="btn-primary-large bg-muted text-foreground">
                 ← Back to Games
               </button>
               <div className="bg-card rounded-3xl shadow-card p-8 w-full max-w-2xl">
